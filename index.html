@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Profesional 🔥</title>
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #fff;
+      padding: 20px 30px;
+      text-align: left;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    header h3 {
+      font-size: 28px;
+      margin: 0;
+      font-weight: 600;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    h1, h2 {
+      color: #2c3e50;
+    }
+
+    /* Sección de bienvenida */
+    .uno {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .caja-central {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      max-width: 1000px;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .caja-cara {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .caja-cara img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #667eea;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .caja-cara img:hover {
+      transform: scale(1.05);
+    }
+
+    .caja-presentacion {
+      max-width: 600px;
+    }
+
+    .caja-presentacion h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .presentacion {
+      line-height: 1.7;
+      font-size: 18px;
+      color: #555;
+    }
+
+    /* Secciones */
+    section.dos {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    section.dos h2 {
+      margin-top: 30px;
+      font-size: 28px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    section.dos p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    /* Aptitudes en lista */
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      margin-bottom: 25px;
+      padding: 20px;
+      position: relative;
+      font-size: 16px;
+      line-height: 1.6;
+      background: rgba(102, 126, 234, 0.05);
+      border-radius: 12px;
+      border-left: 4px solid #667eea;
+      color: #555;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    ul li:hover {
+      transform: translateX(10px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.1);
+    }
+
+    ul li::before {
+      content: "✨";
+      position: absolute;
+      left: -2px;
+      top: 20px;
+      font-size: 18px;
+    }
+
+    ul li strong {
+      color: #2c3e50;
+    }
+
+    /* Sección de aptitudes con iconos */
+    .aptitudes {
+      text-align: center;
+      padding: 50px 20px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      margin: 40px auto;
+      max-width: 900px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .aptitudes h2 {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .aptitudes-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .tech-list {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .tech {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      transition: all 0.4s ease;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+      border-radius: 15px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .tech:hover {
+      transform: scale(1.2) rotate(5deg);
+      box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+      background: rgba(102, 126, 234, 0.1);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #ecf0f1;
+      padding: 50px 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    footer h2 {
+      color: #ecf0f1;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .contacto {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .red-social {
+      width: 70px;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      padding: 12px;
+      transition: all 0.4s ease;
+      object-fit: contain;
+    }
+
+    .red-social:hover {
+      transform: scale(1.15) translateY(-5px);
+      background: #667eea;
+      box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .uno {
+        padding: 40px 20px;
+      }
+      
+      .caja-central {
+        flex-direction: column;
+        text-align: center;
+        margin-left: 0;
+        padding: 30px;
+        gap: 30px;
+      }
+      
+      .caja-presentacion {
+        max-width: 100%;
+      }
+      
+      .caja-presentacion h1 {
+        font-size: 28px;
+      }
+      
+      section.dos {
+        margin: 20px;
+        padding: 30px 20px;
+      }
+      
+      .aptitudes {
+        margin: 20px;
+        padding: 40px 20px;
+      }
+      
+      .aptitudes-icons,
+      .tech-list {
+        gap: 20px;
+      }
+      
+      .tech {
+        width: 80px;
+        height: 80px;
+      }
+      
+      .contacto {
+        flex-direction: row;
+        gap: 20px;
+      }
+      
+      ul li {
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      header h3 {
+        font-size: 24px;
+      }
+      
+      .caja-presentacion h1 {
+        font-size: 24px;
+      }
+      
+      .presentacion {
+        font-size: 16px;
+      }
+      
+      section.dos h2,
+      .aptitudes h2,
+      footer h2 {
+        font-size: 24px;
+      }
+      
+      .tech {
+        width: 70px;
+        height: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h3>✅ Juan José Vigneti</h3>
+  </header>
+
+  <section class="uno">
+    <div class="caja-central">
+      <div class="caja-cara">
+        <img class="cara" src="imagenes/cara.png" alt="Foto de perfil">            
+      </div>
+      <div class="caja-presentacion">
+        <h1>¡Bienvenido!</h1>
+        <p class="presentacion">
+          Hola, me llamo Juan, y soy analista de datos. Me apasiona transformar información en conocimiento útil.  
+          En este portfolio encontrarás proyectos y habilidades que reflejan mi enfoque en el análisis y la toma de decisiones basadas en datos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dos">
+    <h2>Acerca de mí</h2>
+    <p>
+      Soy estudiante autodidacta en programación y análisis de datos, con conocimientos en Python, SQL y diversas herramientas de analítica y visualización. 
+      Me capacito de forma continua para aplicar la ciencia de datos en la resolución de problemas y la generación de valor.
+    </p>
+
+    <h2>Aptitudes</h2>
+    <ul>
+      <li><strong>Análisis de Datos y Ciencia de Datos:</strong>  
+        L1 y L2 KNIME | Data Analytics (Coderhouse 2025) | Intro a Ciencia de Datos (Santander) | Experiencia IA (Min. Educación 2024) | Pensamiento Computacional (Min. Educación 2024)
+      </li>
+      <li><strong>Programación:</strong>  
+        Python (UTN 2025) | Intro a Python (Santander) | Cursor con Python: Desarrollo con IA | Prompting Responsable | SQL (autodidacta)
+      </li>
+      <li><strong>Visualización y BI:</strong>  
+        Power BI (Santander) | Excel Básico (INAP 2019) | Excel Intermedio (Santander)
+      </li>
+      <li><strong>Sistemas de Información Geográfica:</strong>  
+        QGIS (Min. Seguridad 2024)
+      </li>
+      <li><strong>Gestión y Habilidades Digitales:</strong>  
+        Liderazgo Digital (Santander) | Metodología Agile (Santander)
+      </li>
+    </ul>
+  </section>
+
+  <section class="aptitudes">
+    <h2>Tecnologías Principales</h2>
+    <div class="aptitudes-icons">
+      <!-- Iconos principales de aptitudes -->
+      <img src="imagenes/python.png" class="tech" alt="Python">
+      <img src="imagenes/mysql.png" class="tech" alt="MySQL">
+      <img src="imagenes/KNIMELogo.png" class="tech" alt="KNIME">
+    </div>
+
+    <h2>Otras Herramientas</h2>
+    <div class="tech-list">
+      <!-- Iconos de herramientas secundarias -->
+      <img src="imagenes/Microsoft_Office_Excel_(2019–present).svg.png" class="tech" alt="Excel">
+      <img src="imagenes/qgis.png" class="tech" alt="QGIS">
+      <img src="imagenes/power bi.png" class="tech" alt="Power BI">
+      <img src="imagenes/drawio.png" class="tech" alt="Draw.io">
+      <img src="imagenes/cursor.png" class="tech" alt="Cursor">
+      <img src="imagenes/lookerstudio.png" class="tech" alt="Looker Studio">
+    </div>
+  </section>
+
+  <footer>
+    <h2>Contáctame</h2>
+    <div class="contacto">
+      <a href="https://www.linkedin.com/in/juan-josé-vigneti" target="_blank">
+        <img src="imagenes/linkedin.png" class="red-social" alt="LinkedIn">
+      </a>
+      <a href="#" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" class="red-social" alt="GitHub">
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
