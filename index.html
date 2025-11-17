@@ -121,6 +121,100 @@
       color: #555;
     }
 
+    /* Acordeones desplegables */
+    .acordeon-container {
+      margin-top: 20px;
+    }
+
+    .acordeon-item {
+      margin-bottom: 15px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(102, 126, 234, 0.2);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .acordeon-item:hover {
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+    }
+
+    .acordeon-header {
+      width: 100%;
+      padding: 20px 25px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: #2c3e50;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+
+    .acordeon-header:hover {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+    }
+
+    .acordeon-header.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .acordeon-icon {
+      font-size: 14px;
+      transition: transform 0.3s ease;
+    }
+
+    .acordeon-header.active .acordeon-icon {
+      transform: rotate(180deg);
+    }
+
+    .acordeon-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 25px;
+      background: white;
+    }
+
+    .acordeon-content.active {
+      max-height: 1000px;
+      padding: 20px 25px;
+    }
+
+    .cert-lista {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .cert-lista li {
+      padding: 10px 0 10px 25px;
+      position: relative;
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+      transition: color 0.3s ease;
+    }
+
+    .cert-lista li:hover {
+      color: #667eea;
+    }
+
+    .cert-lista li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #667eea;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
     /* Aptitudes en lista */
     ul {
       list-style: none;
@@ -212,6 +306,19 @@
       transform: scale(1.2) rotate(5deg);
       box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
       background: rgba(102, 126, 234, 0.1);
+    }
+
+    /* Badge especial */
+    .badge-especial {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 15px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
     }
 
     /* Footer */
@@ -308,6 +415,14 @@
         padding: 15px;
         margin-bottom: 20px;
       }
+
+      .categoria-cert {
+        padding: 20px;
+      }
+
+      .categoria-cert h3 {
+        font-size: 18px;
+      }
     }
 
     @media (max-width: 480px) {
@@ -337,6 +452,10 @@
         width: 70px;
         height: 70px;
       }
+
+      .cert-lista li {
+        font-size: 14px;
+      }
     }
   </style>
 </head>
@@ -364,62 +483,202 @@
   <section class="dos">
     <h2>Acerca de mí</h2>
     <p>
-      Soy estudiante autodidacta en programación y análisis de datos, con conocimientos en Python, SQL y diversas herramientas de analítica y visualización. 
-      Me capacito de forma continua para aplicar la ciencia de datos en la resolución de problemas y la generación de valor.
+      Profesional en formación en Seguridad en Tecnologías de la Información y Comunicaciones, con sólida experiencia técnica en análisis de datos y desarrollo de soluciones orientadas a la toma de decisiones estratégicas. Especializado en Python, SQL y herramientas avanzadas de analítica y visualización de datos, con enfoque en transformar información compleja en insights accionables que impulsen el crecimiento y la eficiencia operativa de las organizaciones.
+Mi perfil combina conocimientos técnicos profundos con visión de negocio, permitiéndome identificar oportunidades de mejora, optimizar procesos y aportar soluciones basadas en datos que generen valor medible. Comprometido con la actualización continua en ciencia de datos y metodologías emergentes, para ofrecer respuestas innovadoras a los desafíos empresariales actuales.
     </p>
 
-    <h2>Aptitudes</h2>
+    <h2>🎓 Formación Académica</h2>
     <ul>
-      <li><strong>Análisis de Datos y Ciencia de Datos:</strong>  
-        L1 y L2 KNIME | Data Analytics (Coderhouse 2025) | Intro a Ciencia de Datos (Santander) | Experiencia IA (Min. Educación 2024) | Pensamiento Computacional (Min. Educación 2024)
+      <li><strong>Licenciatura en Seguridad en Tecnologías de la Información y Comunicaciones</strong><br>
+        Instituto Universitario de la Policía Federal Argentina
       </li>
-      <li><strong>Programación:</strong>  
-        Python (UTN 2025) | Intro a Python (Santander) | Cursor con Python: Desarrollo con IA | Prompting Responsable | SQL (autodidacta)
+      <li><strong>Profesor Superior de Educación Física</strong><br>
+        ISEF N°2 Federico W. Dickens
       </li>
-      <li><strong>Visualización y BI:</strong>  
-        Power BI (Santander) | Excel Básico (INAP 2019) | Excel Intermedio (Santander)
-      </li>
-      <li><strong>Sistemas de Información Geográfica:</strong>  
-        QGIS (Min. Seguridad 2024)
-      </li>
-      <li><strong>Gestión y Habilidades Digitales:</strong>  
-        Liderazgo Digital (Santander) | Metodología Agile (Santander)
+      <li><strong>Técnico Mecánico en Máquinas y Herramientas</strong><br>
+        Escuela Técnica N°23 Casal Calviño
       </li>
     </ul>
+    <div class="badge-especial">🎓 Becario Santander Skills For Work</div>
+    <div class="badge-especial" style="margin-left: 10px;">🎓 Fundación Compromiso</div>
+
+    <h2>🎓 Formación y Certificaciones</h2>
+
+    <div class="acordeon-container">
+      <div class="acordeon-item">
+        <button class="acordeon-header" onclick="toggleAcordeon(this)">
+          <span>Análisis de Datos y Ciencia de Datos</span>
+          <span class="acordeon-icon">▼</span>
+        </button>
+        <div class="acordeon-content">
+          <ul class="cert-lista">
+            <li>Fundamentos en Análisis De Datos | Google</li>
+            <li>L1: Basic Proficiency in KNIME Analytics Platform</li>
+            <li>L2: Advanced Proficiency in KNIME Analytics Platform</li>
+            <li>Data Analytics | Coderhouse (2025)</li>
+            <li>Introducción a la Ciencia de Datos | Santander Open Academy</li>
+            <li>Introducción a la Minería de Datos | Universidad Católica de Chile (2025)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acordeon-item">
+        <button class="acordeon-header" onclick="toggleAcordeon(this)">
+          <span>Soporte IT</span>
+          <span class="acordeon-icon">▼</span>
+        </button>
+        <div class="acordeon-content">
+          <ul class="cert-lista">
+            <li>Fundamentos del Soporte Técnico | Google</li>
+            <li>Pensamiento Computacional | Ministerio de Educación (2024)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acordeon-item">
+        <button class="acordeon-header" onclick="toggleAcordeon(this)">
+          <span>Programación</span>
+          <span class="acordeon-icon">▼</span>
+        </button>
+        <div class="acordeon-content">
+          <ul class="cert-lista">
+            <li>Python para principiantes | UTN (2025)</li>
+            <li>Introducción a Python | Santander Open Academy</li>
+            <li>Curso especializado en Bases de datos SQL | Maxi-programa (2025)</li>
+            <li>Curso autodidacta en SQL</li>
+            <li>Programación Desde Cero | Maxi-programa (2025)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acordeon-item">
+        <button class="acordeon-header" onclick="toggleAcordeon(this)">
+          <span>Inteligencia Artificial</span>
+          <span class="acordeon-icon">▼</span>
+        </button>
+        <div class="acordeon-content">
+          <ul class="cert-lista">
+            <li>Foundations of Prompting | Google</li>
+            <li>Cursor con Python: Desarrollo Inteligente con IA | Santander Open Academy</li>
+            <li>Introducción a la IA Generativa | Santander Open Academy</li>
+            <li>Domina la IA con Prompting Responsable | Santander Open Academy</li>
+            <li>Google: Inteligencia Artificial y productividad | Santander Open Academy</li>
+            <li>Experiencia IA | Ministerio de Educación (2024)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acordeon-item">
+        <button class="acordeon-header" onclick="toggleAcordeon(this)">
+          <span>Herramientas de Visualización y BI</span>
+          <span class="acordeon-icon">▼</span>
+        </button>
+        <div class="acordeon-content">
+          <ul class="cert-lista">
+            <li>Introducción a Power BI | Santander Open Academy</li>
+            <li>Excel de básico a intermedio | Santander Open Academy</li>
+            <li>Excel básico | INAP (2019)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acordeon-item">
+        <button class="acordeon-header" onclick="toggleAcordeon(this)">
+          <span>Sistemas de Información Geográfica</span>
+          <span class="acordeon-icon">▼</span>
+        </button>
+        <div class="acordeon-content">
+          <ul class="cert-lista">
+            <li>Introducción a los Sistemas de Información Geográfica y uso de QGIS | Ministerio de Seguridad (2024)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acordeon-item">
+        <button class="acordeon-header" onclick="toggleAcordeon(this)">
+          <span>Liderazgo, Gestión y Habilidades Digitales</span>
+          <span class="acordeon-icon">▼</span>
+        </button>
+        <div class="acordeon-content">
+          <ul class="cert-lista">
+            <li>Foundations of Project Management | Google</li>
+            <li>Data Science Ethics | University of Michigan</li>
+            <li>Fundamentos de la protección de datos | Northeastern University</li>
+            <li>Estadística y probabilidad | Universidad Nacional Autónoma de México</li>
+            <li>Liderazgo en Entorno Digital | Santander Open Academy</li>
+            <li>Gestión de Proyectos y Fundamentos de Metodología Agile | Santander Open Academy</li>
+            <li>Transformación Digital | Santander Open Academy</li>
+            <li>Competencia con herramientas digitales | Universidad de Barcelona</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acordeon-item">
+        <button class="acordeon-header" onclick="toggleAcordeon(this)">
+          <span>Idiomas</span>
+          <span class="acordeon-icon">▼</span>
+        </button>
+        <div class="acordeon-content">
+          <ul class="cert-lista">
+            <li>Inglés – Upper-Intermediate 2</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="aptitudes">
     <h2>Tecnologías Principales</h2>
     <div class="aptitudes-icons">
-      <!-- Iconos principales de aptitudes -->
-      <img src="imagenes/python.png" class="tech" alt="Python">
-      <img src="imagenes/mysql.png" class="tech" alt="MySQL">
-      <img src="imagenes/KNIMELogo.png" class="tech" alt="KNIME">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="tech" alt="Python">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="tech" alt="MySQL">
+      <img src="https://images.seeklogo.com/logo-png/45/1/knime-logo-png_seeklogo-458041.png" class="tech" alt="KNIME">
     </div>
 
     <h2>Otras Herramientas</h2>
     <div class="tech-list">
-      <!-- Iconos de herramientas secundarias -->
-      <img src="imagenes/Microsoft_Office_Excel_(2019–present).svg.png" class="tech" alt="Excel">
-      <img src="imagenes/qgis.png" class="tech" alt="QGIS">
-      <img src="imagenes/power bi.png" class="tech" alt="Power BI">
-      <img src="imagenes/drawio.png" class="tech" alt="Draw.io">
-      <img src="imagenes/cursor.png" class="tech" alt="Cursor">
-      <img src="imagenes/lookerstudio.png" class="tech" alt="Looker Studio">
+      <img src="https://images.seeklogo.com/logo-png/26/1/excel-logo-png_seeklogo-266583.png" class="tech" alt="Excel">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/QGIS_logo_new.svg" class="tech" alt="QGIS">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" class="tech" alt="Power BI">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Diagrams.net_Logo.svg" class="tech" alt="Draw.io">
+      <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/cursor-ai-code-icon.png" class="tech" alt="Cursor">
+      <img src="https://www.gstatic.com/analytics-suite/header/suite/v2/ic_data_studio.svg" class="tech" alt="Looker Studio">
     </div>
   </section>
 
   <footer>
     <h2>Contáctame</h2>
     <div class="contacto">
-      <a href="https://www.linkedin.com/in/juan-josé-vigneti" target="_blank">
-        <img src="imagenes/linkedin.png" class="red-social" alt="LinkedIn">
+      <a href="www.linkedin.com/in/juan-josé-vigneti-14814a373" target="_blank" title="LinkedIn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" class="red-social" alt="LinkedIn">
       </a>
-      <a href="#" target="_blank">
+      <a href="https://jjv-dati.github.io/Portfolio-Profesional/" target="_blank" title="GitHub Portfolio">
         <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" class="red-social" alt="GitHub">
+      </a>
+      <a href="https://www.youtube.com/channel/UC74S6Fp_AnIbUKLI3tRBSUQ" target="_blank" title="Canal de YouTube">
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" class="red-social" alt="YouTube">
       </a>
     </div>
   </footer>
+
+  <script>
+    function toggleAcordeon(button) {
+      const content = button.nextElementSibling;
+      const isActive = button.classList.contains('active');
+      
+      // Cerrar todos los acordeones
+      document.querySelectorAll('.acordeon-header').forEach(header => {
+        header.classList.remove('active');
+        header.nextElementSibling.classList.remove('active');
+      });
+      
+      // Si no estaba activo, abrirlo
+      if (!isActive) {
+        button.classList.add('active');
+        content.classList.add('active');
+      }
+    }
+  </script>
 
 </body>
 </html>
